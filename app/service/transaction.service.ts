@@ -1,15 +1,36 @@
-import { fetchApi } from "../lib/api";
-import { transaction } from "../types";
+import { fetchApi, getAuthHeaders } from "../lib/api";
+import { Transaction } from "../types";
 
 export const transactionCheckout = async (
-  form: FormData
-): Promise<transaction> => {
-  return await fetchApi<transaction>("/transactions/checkout", {
+  form: FormData,
+): Promise<Transaction> => {
+  return await fetchApi<Transaction>("/transactions/checkout", {
     method: "POST",
     body: form,
   });
 };
 
-export const getTransactionById = async (id: string): Promise<transaction> => {
-  return await fetchApi<transaction>(`/transactions/${id}`);
+export const getTransactionById = async (id: string): Promise<Transaction> => {
+  return await fetchApi<Transaction>(`/transactions/${id}`);
+};
+
+export const getAllTransactions = async (): Promise<Transaction[]> => {
+  return await fetchApi<Transaction[]>("/transactions", {
+    headers: {
+      ...getAuthHeaders(),
+    },
+  });
+};
+
+export const updateTransaction = async (
+  id: string,
+  data: FormData,
+): Promise<Transaction> => {
+  return await fetchApi<Transaction>(`/transactions/${id}`, {
+    method: "PUT",
+    headers: {
+      ...getAuthHeaders(),
+    },
+    body: data,
+  });
 };
