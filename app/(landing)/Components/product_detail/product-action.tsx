@@ -4,11 +4,11 @@ import { FiArrowRight, FiChevronDown, FiChevronUp, FiShoppingBag } from "react-i
 import Button from "../ui/button"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
-import { product } from "@/app/types"
+import { Product } from "@/app/types"
 import { useCartStore } from "@/app/hooks/usecartstore";
 
 type TProductActionsProps = {
-    product: product;
+    product: Product;
     stock: number;
 }
 

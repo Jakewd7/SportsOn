@@ -4,18 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import Button from "../ui/button";
 import { FiPlus } from "react-icons/fi";
-import { product } from "@/app/types";
+import { Product } from "@/app/types";
 import { useCartStore } from "@/app/hooks/usecartstore";
 import { getImageUrl } from "@/app/lib/api";
 
 type TProductProps = {
-  products: product[];
+  products: Product[];
 }
 
 const ProductSection = ({ products = [] }: TProductProps) => {
   const { addItem } = useCartStore();
 
-  const handleAddCart = (e: React.MouseEvent, product: product) => {
+  const handleAddCart = (e: React.MouseEvent, product: Product) => {
     e.preventDefault();
     e.stopPropagation();
     addItem(product);

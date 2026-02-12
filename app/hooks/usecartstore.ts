@@ -1,9 +1,10 @@
-import { product } from "../types";
+import { Product } from "../types";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-export interface CartItem extends product {
+export interface CartItem extends Product {
     qty: number
+    price: number
 }
 
 export interface CustomerInfo {
@@ -16,7 +17,7 @@ interface CartStore {
     customerInfo: CustomerInfo | null;
     items: CartItem[];
     setCustomerInfo: (info: CustomerInfo) => void;
-    addItem: (product: product, qty?: number) => void;
+    addItem: (product: Product, qty?: number) => void;
     removeItem: (productId: string) => void;
     reset: () => void;
 }
